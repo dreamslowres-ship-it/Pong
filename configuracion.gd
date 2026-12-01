@@ -1,12 +1,14 @@
 extends Node
 
+signal idioma_cambiado 
+
 const RUTA_ARCHIVO = "user://config.save"
 
 var musica_val: int = 80
 var sfx_val: int = 80
+var idioma: String = "es"
 
 var reproductor_musica: AudioStreamPlayer
-# 🎵 CAMBIA ESTA RUTA por el archivo de audio de tu música de menú:
 var stream_menu = preload("res://Music.mp3") 
 
 func _ready() -> void:
@@ -18,37 +20,50 @@ func _ready() -> void:
 	cargar_configuracion()
 	aplicar_volumenes()
 
+func cambiar_idioma(nuevo_idioma: String) -> void:
+	if idioma != nuevo_idioma:
+		idioma = nuevo_idioma
+		guardar_configuracion()
+		idioma_cambiado.emit() 
+
 func guardar_configuracion() -> void:
 	var archivo = FileAccess.open(RUTA_ARCHIVO, FileAccess.WRITE)
 	if archivo:
-		archivo.store_var(musica_val)
-		archivo.store_var(sfx_val)
+		var datos = {
+			"musica": musica_val,
+			"sfx": sfx_val,
+			"idioma": idioma
+		}
+		archivo.store_var(datos)
 		archivo.close()
 
 func cargar_configuracion() -> void:
 	if FileAccess.file_exists(RUTA_ARCHIVO):
 		var archivo = FileAccess.open(RUTA_ARCHIVO, FileAccess.READ)
 		if archivo:
-			musica_val = archivo.get_var()
-			sfx_val = archivo.get_var()
+			var datos = archivo.get_var()
+			if datos is Dictionary:
+				musica_val = datos.get("musica", 80)
+				sfx_val = datos.get("sfx", 80)
+				idioma = datos.get("idioma", "es")
+			else:
+				musica_val = datos if datos != null else 80
+				if not archivo.eof_reached():
+					sfx_val = archivo.get_var()
 			archivo.close()
 	aplicar_volumenes()
 
 func aplicar_volumenes() -> void:
 	var idx_music = AudioServer.get_bus_index("Music")
 	if idx_music != -1:
-		if musica_val == 0:
-			AudioServer.set_bus_mute(idx_music, true)
-		else:
-			AudioServer.set_bus_mute(idx_music, false)
+		AudioServer.set_bus_mute(idx_music, musica_val == 0)
+		if musica_val > 0:
 			AudioServer.set_bus_volume_db(idx_music, linear_to_db(musica_val / 100.0))
 			
 	var idx_sfx = AudioServer.get_bus_index("SFX")
 	if idx_sfx != -1:
-		if sfx_val == 0:
-			AudioServer.set_bus_mute(idx_sfx, true)
-		else:
-			AudioServer.set_bus_mute(idx_sfx, false)
+		AudioServer.set_bus_mute(idx_sfx, sfx_val == 0)
+		if sfx_val > 0:
 			AudioServer.set_bus_volume_db(idx_sfx, linear_to_db(sfx_val / 100.0))
 
 func reproducir_musica_menu() -> void:
