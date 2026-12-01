@@ -9,43 +9,21 @@ extends Control
 const ESCENA_PARTIDA = "res://main.tscn"
 const ESCENA_AJUSTES = "res://settings.tscn"
 
-# Opciones del menú con sus respectivas descripciones
-var opciones_menu = [
-	{
-		"titulo": "MODO IA",
-		"descripcion": "Enfrentate a la inteligencia artificial en un duelo clásico a 5 puntos"
-	},
-	{
-		"titulo": "AJUSTES",
-		"descripcion": "Personaliza los niveles de volumen de la música y efectos de sonido"
-	},
-	{
-		"titulo": "SALIR",
-		"descripcion": "Cierra la aplicación de juego"
-	}
-]
-
 var indice_opcion: int = 0
 
-# Ruta exacta respetando la jerarquía que me marcaste
+# Referencias a los nodos de texto de la interfaz
 @onready var texto_modo: Label = $VBoxContainer/TextoModo
 @onready var texto_descripcion: Label = $VBoxContainer/PanelDescripcion/TextoDescripcion
 
-
 func _ready() -> void:
-	# 1. Configurar el ajuste de línea y restricciones de tamaño para evitar que crezca a los costados
 	if texto_descripcion:
 		texto_descripcion.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		texto_descripcion.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		# Si notas que aún se pasa, puedes acotar un ancho máximo horizontal fijo en píxeles aquí:
-		# texto_descripcion.custom_minimum_size.x = 350
 
-	# 2. Reproducir la música del menú con Fade In automático al abrir la escena
+	Configuracion.idioma_cambiado.connect(actualizar_interfaz_menu)
 	Configuracion.reproducir_musica_menu()
-	
 	actualizar_interfaz_menu()
 	
-	# Conexiones por código para los botones laterales y el enter
 	if boton_izquierdo and not boton_izquierdo.pressed.is_connected(_on_izquierdo_pressed):
 		boton_izquierdo.pressed.connect(_on_izquierdo_pressed)
 		
@@ -64,10 +42,11 @@ func _input(event: InputEvent) -> void:
 		ejecutar_opcion_actual()
 
 func cambiar_opcion(direccion: int) -> void:
+	var total_opciones = 3 # 🔥 Restaurado a 3 opciones: Jugar (IA), Ajustes y Salir
 	indice_opcion += direccion
 	if indice_opcion < 0:
-		indice_opcion = opciones_menu.size() - 1
-	elif indice_opcion >= opciones_menu.size():
+		indice_opcion = total_opciones - 1
+	elif indice_opcion >= total_opciones:
 		indice_opcion = 0
 	actualizar_interfaz_menu()
 
@@ -81,24 +60,27 @@ func _on_enter_pressed() -> void:
 	ejecutar_opcion_actual()
 
 func actualizar_interfaz_menu() -> void:
-	var opcion_actual = opciones_menu[indice_opcion]
+	var idioma_actual = Configuracion.idioma
 	
-	if texto_modo:
-		texto_modo.text = opcion_actual["titulo"]
-		
-	if texto_descripcion:
-		texto_descripcion.text = opcion_actual["descripcion"]
+	if texto_modo and texto_descripcion:
+		match indice_opcion:
+			0:
+				texto_modo.text = Idiomas.t("MENU_IA", idioma_actual)
+				texto_descripcion.text = Idiomas.t("DESC_IA", idioma_actual)
+			1:
+				texto_modo.text = Idiomas.t("MENU_SETTINGS", idioma_actual)
+				texto_descripcion.text = Idiomas.t("DESC_SETTINGS", idioma_actual)
+			2:
+				texto_modo.text = Idiomas.t("MENU_SALIR", idioma_actual)
+				texto_descripcion.text = Idiomas.t("DESC_SALIR", idioma_actual)
 
 func ejecutar_opcion_actual() -> void:
-	var seleccion = opciones_menu[indice_opcion]["titulo"]
-	
-	if seleccion == "MODO IA":
-		Configuracion.detener_musica_menu()
-		get_tree().change_scene_to_file(ESCENA_PARTIDA)
-		
-	elif seleccion == "AJUSTES":
-		get_tree().change_scene_to_file(ESCENA_AJUSTES)
-		
-	elif seleccion == "SALIR":
-		Configuracion.detener_musica_menu()
-		get_tree().quit()
+	match indice_opcion:
+		0:
+			Configuracion.detener_musica_menu()
+			get_tree().change_scene_to_file(ESCENA_PARTIDA)
+		1:
+			get_tree().change_scene_to_file(ESCENA_AJUSTES)
+		2:
+			Configuracion.detener_musica_menu()
+			get_tree().quit()

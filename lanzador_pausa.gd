@@ -55,6 +55,10 @@ func _ready() -> void:
 		label_ia.visible = false
 		label_ia.modulate.a = 0.0
 	
+	# Nos suscribimos al cambio de idioma global
+	Configuracion.idioma_cambiado.connect(actualizar_textos_pausa)
+	actualizar_textos_pausa()
+	
 	if btn_continuar:
 		btn_continuar.pressed.connect(_on_continuar_pressed)
 	if btn_home:
@@ -64,6 +68,14 @@ func _ready() -> void:
 		zona_tactil.gui_input.connect(_on_zona_tactil_gui_input)
 	
 	iniciar_secuencia_lanzamiento()
+
+# 🔥 Función para actualizar los textos del menú de pausa según el idioma actual
+func actualizar_textos_pausa() -> void:
+	var idioma_actual = Configuracion.idioma
+	if btn_continuar:
+		btn_continuar.text = Idiomas.t("PAUSA_CONTINUAR", idioma_actual)
+	if btn_home:
+		btn_home.text = Idiomas.t("PAUSA_SALIR", idioma_actual)
 
 func iniciar_secuencia_lanzamiento() -> void:
 	estado_actual = Estado.OCULTO

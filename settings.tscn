@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://i7fupdcop5hq" path="res://settings.gd" id="1_x2hje"]
 [ext_resource type="FontFile" uid="uid://x18j7tkvriu1" path="res://Grows.ttf" id="2_3ykye"]
 [ext_resource type="Texture2D" uid="uid://gcjxf886cbpl" path="res://BarraVolumen.png" id="2_nkug2"]
+[ext_resource type="Texture2D" uid="uid://ukh55cfvccmi" path="res://BarrasBarras.png" id="4_cj1lu"]
 [ext_resource type="Shader" uid="uid://ckesqmq70bcpi" path="res://settings.gdshader" id="4_gc0em"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_nkug2"]
@@ -53,6 +54,22 @@ region = Rect2(4410, 0, 490, 110)
 atlas = ExtResource("2_nkug2")
 region = Rect2(4900, 0, 490, 110)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_7eiv2"]
+atlas = ExtResource("4_cj1lu")
+region = Rect2(0, 0, 490, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tk3m0"]
+atlas = ExtResource("4_cj1lu")
+region = Rect2(490, 0, 490, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdp2d"]
+atlas = ExtResource("4_cj1lu")
+region = Rect2(980, 0, 490, 110)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0y8d"]
+atlas = ExtResource("4_cj1lu")
+region = Rect2(1470, 0, 490, 110)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_g7b7a"]
 animations = [{
 "frames": [{
@@ -89,9 +106,26 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y43lv")
 }],
-"loop": 2,
-"name": &"default",
+"loop": 0,
+"name": &"BarraVolumen",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7eiv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tk3m0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdp2d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e0y8d")
+}],
+"loop": 0,
+"name": &"Trans",
+"speed": 5.0
 }]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g7b7a"]
@@ -112,7 +146,23 @@ metadata/_edit_vertical_guides_ = [-98.0]
 [node name="CAPA" type="CanvasLayer" parent="." unique_id=1447709920]
 layer = 20
 
-[node name="AreaTactilBarra" type="Control" parent="CAPA" unique_id=1666844969]
+[node name="area2" type="Control" parent="CAPA" unique_id=1666844969]
+custom_minimum_size = Vector2(460, 200)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -228.0
+offset_top = -35.0
+offset_right = 232.0
+offset_bottom = 265.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+
+[node name="AreaTactilB" type="Control" parent="CAPA" unique_id=691146480]
 custom_minimum_size = Vector2(460, 200)
 layout_mode = 3
 anchors_preset = 8
@@ -183,6 +233,7 @@ vertical_alignment = 1
 
 [node name="TextoSeccion" type="Label" parent="VBoxContainer" unique_id=2095577321]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.81960785, 0.81960785, 0.81960785, 1)
 theme_override_font_sizes/font_size = 50
 text = "VOLUMEN"
 horizontal_alignment = 1
@@ -193,11 +244,8 @@ custom_minimum_size = Vector2(900, 350)
 custom_maximum_size = Vector2(1000, 800)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/normal_font_size = 50
-theme_override_font_sizes/bold_font_size = 50
-theme_override_font_sizes/bold_italics_font_size = 50
-theme_override_font_sizes/italics_font_size = 50
-theme_override_font_sizes/mono_font_size = 50
+theme_override_colors/default_color = Color(0.8266612, 0.82666117, 0.8266612, 1)
+theme_override_font_sizes/normal_font_size = 40
 autowrap_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -213,8 +261,7 @@ mouse_filter = 2
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ContenedorVisual" unique_id=1994220499]
 position = Vector2(759, 324)
 sprite_frames = SubResource("SpriteFrames_g7b7a")
-frame = 2
-frame_progress = 0.009653092
+animation = &"Trans"
 offset = Vector2(-529, -218)
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=2057243933]
@@ -277,6 +324,7 @@ offset_left = 1040.0
 offset_top = 859.0
 offset_right = 1300.0
 offset_bottom = 967.0
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
 theme_override_font_sizes/font_size = 50
 text = "VOLVER
 "
@@ -286,10 +334,10 @@ material = SubResource("ShaderMaterial_g7b7a")
 layout_mode = 0
 offset_left = 1035.0
 offset_top = 568.0
-offset_right = 1326.0
+offset_right = 1315.0
 offset_bottom = 654.0
 theme_override_fonts/font = ExtResource("2_3ykye")
-theme_override_font_sizes/font_size = 40
-text = "50%"
+theme_override_font_sizes/font_size = 35
+text = "20%"
 horizontal_alignment = 1
 vertical_alignment = 1

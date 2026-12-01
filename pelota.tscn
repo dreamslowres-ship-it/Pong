@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1cnct66nyvmi" path="res://pelota.gd" id="1_sha3n"]
 [ext_resource type="AudioStream" uid="uid://d4g4f66y36m5t" path="res://PELOTA_FX.wav" id="2_p7cd6"]
-[ext_resource type="Texture2D" uid="uid://dmq2m6p04lgu1" path="res://Sin título 104-bf1d.png" id="3_p7cd6"]
+[ext_resource type="Texture2D" uid="uid://dipvulacnir51" path="res://Sin título 135-2813.png" id="3_p7cd6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gyc6d"]
 
@@ -19,4 +19,5 @@ bus = &"SFX"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=397884197]
 texture_filter = 1
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("3_p7cd6")

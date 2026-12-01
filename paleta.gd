@@ -1,19 +1,11 @@
 extends CharacterBody2D
 
-# 1. Definimos si esta paleta es controlada por la Inteligencia Artificial o por el Jugador
 @export var es_ia: bool = false
-
-# 2. Velocidad de movimiento de la paleta en píxeles por segundo
-@export var velocidad: float = 1300.0
-
-# 3. Referencias a los botones táctiles (solo para el jugador)
+@export var velocidad: float = 1425.0
 @export var boton_izquierdo: Button
 @export var boton_derecho: Button
-
-# 🟢 NUEVO: Referencia a la paleta del jugador para calcular las tácticas de la IA
 @export var nodo_jugador: Node2D 
 
-# --- Config IA (tuneable desde el inspector) ---
 @export_group("IA - Comportamiento")
 @export_range(0.3, 1.2, 0.05) var ia_factor_velocidad: float = 0.85
 @export var ia_zona_muerta: float = 14.0        
@@ -28,22 +20,21 @@ extends CharacterBody2D
 @export var ia_distancia_tactica: float = 350.0 
 @export var ia_fuerza_efecto: float = 30.0      
 
-# --- Constantes de la arena ---
 const ARENA_IZQ: float = 705.0   
 const ARENA_DER: float = 1635.0  
 
-# --- Estado interno ---
 var posicion_y_fija: float
+var posicion_x_inicial: float = 0.0 
 var _objetivo_x: float
 var _error_actual: float = 0.0
 var _timer_decision: float = 0.0
 var _pelota: Node2D = null 
 
-# Búsqueda inteligente y segura del nodo visual
 @onready var animated_sprite: AnimatedSprite2D = _encontrar_sprite_visual()
 
 func _ready() -> void:
 	posicion_y_fija = position.y
+	posicion_x_inicial = position.x 
 	_objetivo_x = position.x
 	
 	if es_ia:
@@ -73,13 +64,6 @@ func _physics_process(delta: float) -> void:
 	position.x = clamp(position.x, ARENA_IZQ, ARENA_DER)
 	position.y = posicion_y_fija
 
-	# --- DETECCIÓN DE IMPACTO FÍSICO CON LA PELOTA (Respaldada) ---
-	for i in range(get_slide_collision_count()):
-		var collision = get_slide_collision(i)
-		var collider = collision.get_collider()
-		if collider and "pelota" in collider.name.to_lower():
-			disparar_animacion_golpe()
-
 func _control_jugador() -> void:
 	var direccion := 0.0
 	if boton_izquierdo and boton_izquierdo.button_pressed:
@@ -91,21 +75,25 @@ func _control_jugador() -> void:
 func _control_ia(delta: float) -> void:
 	if _pelota == null:
 		_pelota = get_parent().get_node_or_null("pelota")
+
 	if _pelota == null:
-		velocity.x = 0.0
+		var dx_inicio := posicion_x_inicial - position.x
+		if abs(dx_inicio) > ia_zona_muerta:
+			velocity.x = sign(dx_inicio) * velocidad * ia_factor_velocidad
+		else:
+			velocity.x = 0.0
+			position.x = posicion_x_inicial
 		return
 
-	# Error humano suavizado
-	_error_actual = lerp(
-		_error_actual,
-		randf_range(-ia_error_max, ia_error_max),
-		delta * ia_suavizado_error
-	)
-
-	# Recalcular objetivo cada "tiempo de reacción"
+	# 🔥 SOPORTE DE RENDIMIENTO: Optimizamos el cálculo del error aleatorio para que solo varíe 
+	# cuando transcurre el temporizador de decisión, evitando llamadas a randf_range en cada frame (60/120 veces por segundo).
 	_timer_decision -= delta
 	if _timer_decision <= 0.0:
 		_timer_decision = ia_intervalo_decision
+		
+		# Actualizamos el error aleatorio de la IA de forma cadenciada
+		_error_actual = randf_range(-ia_error_max, ia_error_max)
+		
 		var prediccion_base := _predecir_x_impacto(_pelota)
 		
 		if ia_usar_tacticas:
@@ -113,6 +101,7 @@ func _control_ia(delta: float) -> void:
 		else:
 			_objetivo_x = prediccion_base
 
+	# Interpolación suave hacia el objetivo calculado
 	var target := _objetivo_x + _error_actual
 	var dx := target - position.x
 
@@ -121,9 +110,6 @@ func _control_ia(delta: float) -> void:
 	else:
 		velocity.x = 0.0
 
-# ==========================================
-# CEREBRO TÁCTICO (IA)
-# ==========================================
 func _calcular_objetivo_tactico(pelota: Node2D, prediccion_centro: float) -> float:
 	if nodo_jugador == null:
 		return prediccion_centro 
@@ -143,9 +129,6 @@ func _calcular_objetivo_tactico(pelota: Node2D, prediccion_centro: float) -> flo
 		
 	return prediccion_centro + desplazamiento
 
-# ==========================================
-# PREDICCIÓN FÍSICA (IA)
-# ==========================================
 func _predecir_x_impacto(pelota: Node2D) -> float:
 	var vel := _obtener_velocidad(pelota)
 

@@ -10,10 +10,16 @@ config_version=5
 
 [application]
 
-config/name="Pong v1.0.0"
-run/main_scene="uid://bm5tporqrfit1"
+config/name="Pong v1.2.1"
+config/tags=PackedStringArray("en_desarrollo", "ia")
+run/main_scene="uid://6cwr1kpr1ni2"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://bxkds1ks1m1ad"
+boot_splash/image="uid://cdcb28jkqfghk"
+
+[audio]
+
+buses/default_bus_layout="uid://bke5sictcghq0"
 
 [autoload]
 

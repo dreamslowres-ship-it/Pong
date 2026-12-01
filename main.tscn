@@ -5,9 +5,9 @@
 [ext_resource type="Theme" uid="uid://c0thhwyr50lj2" path="res://tema_minimalista.tres" id="3_7mycd"]
 [ext_resource type="Shader" uid="uid://81iv7f837a3q" path="res://label_23.gdshader" id="3_272bh"]
 [ext_resource type="PackedScene" uid="uid://by6dpcesbw6g6" path="res://lanzador_pausa.tscn" id="4_1bvp3"]
-[ext_resource type="AudioStream" uid="uid://danpok7egn8sr" path="res://Rebote.wav" id="4_lquwl"]
 [ext_resource type="FontFile" uid="uid://x18j7tkvriu1" path="res://Grows.ttf" id="5_5vw27"]
 [ext_resource type="Shader" uid="uid://bewqx86l7b3br" path="res://main.gdshader" id="5_lquwl"]
+[ext_resource type="AudioStream" uid="uid://danpok7egn8sr" path="res://Rebote.wav" id="8_5vw27"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g7b7a"]
 size = Vector2(1080, 10)
@@ -251,7 +251,7 @@ shape = SubResource("RectangleShape2D_hqkgv")
 [node name="LanzadorPausa" parent="." unique_id=123518595 instance=ExtResource("4_1bvp3")]
 
 [node name="SonidoGol" type="AudioStreamPlayer" parent="." unique_id=648894772]
-stream = ExtResource("4_lquwl")
+stream = ExtResource("8_5vw27")
 bus = &"SFX"
 
 [connection signal="body_entered" from="GolArriba" to="." method="_on_gol_arriba_body_entered"]

@@ -45,9 +45,14 @@ horizontal_alignment = 1
 
 [node name="TextoModo" type="Label" parent="VBoxContainer" unique_id=925137099]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.81960785, 0.81960785, 0.81960785, 1)
+theme_override_fonts/font = ExtResource("2_gmcsc")
 theme_override_font_sizes/font_size = 50
 text = "MODO IA"
 horizontal_alignment = 1
+
+[node name="Node" type="Label" parent="VBoxContainer" unique_id=315111266]
+layout_mode = 2
 
 [node name="PanelDescripcion" type="PanelContainer" parent="VBoxContainer" unique_id=2049036225]
 custom_minimum_size = Vector2(0, 250)
@@ -57,6 +62,8 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.57539344, 0.57539344, 0.5753934, 1)
+theme_override_fonts/font = ExtResource("2_gmcsc")
 theme_override_font_sizes/font_size = 40
 text = "Enfrentate a la inteligencia
  artificial en un duelo clásico a 5 puntos."
@@ -167,6 +174,7 @@ text = "
 custom_minimum_size = Vector2(260, 0)
 custom_maximum_size = Vector2(260, -1)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.7982379, 0.7982376, 0.79823774, 1)
 theme_override_font_sizes/font_size = 50
 text = "ENTER
 "

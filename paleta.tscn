@@ -1,24 +1,28 @@
 [gd_scene format=3 uid="uid://bnc5fuu2pp55t"]
 
 [ext_resource type="Script" uid="uid://d06t2oge78ao7" path="res://paleta.gd" id="1_hw3oq"]
-[ext_resource type="Texture2D" uid="uid://c4x6vewnp3ks4" path="res://Pal.png" id="2_yarin"]
+[ext_resource type="Texture2D" uid="uid://dn650fvh4np4i" path="res://Raquetav2.png" id="2_yarin"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g7b7a"]
 size = Vector2(130, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rfbbe"]
 atlas = ExtResource("2_yarin")
-region = Rect2(160, 0, 160, 20)
+region = Rect2(0, 0, 160, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_clf1h"]
 atlas = ExtResource("2_yarin")
-region = Rect2(320, 0, 160, 20)
+region = Rect2(160, 0, 160, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8nihj"]
 atlas = ExtResource("2_yarin")
-region = Rect2(480, 0, 160, 20)
+region = Rect2(320, 0, 160, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ojv77"]
+atlas = ExtResource("2_yarin")
+region = Rect2(480, 0, 160, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22hwq"]
 atlas = ExtResource("2_yarin")
 region = Rect2(0, 0, 160, 20)
 
@@ -33,14 +37,17 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8nihj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ojv77")
 }],
 "loop": 0,
 "name": &"golpe",
-"speed": 20.0
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ojv77")
+"texture": SubResource("AtlasTexture_22hwq")
 }],
 "loop": 1,
 "name": &"idle",
