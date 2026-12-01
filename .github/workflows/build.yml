@@ -73,6 +73,6 @@ jobs:
       - name: Subir APK como Artefacto
         uses: actions/upload-artifact@v4
         with:
-          name: mi-pong-apk
+          name: Pong-apk
           path: build/game.apk
           if-no-files-found: error
